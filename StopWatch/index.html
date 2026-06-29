@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="author" content="James Massa">
+<title>MStop watch</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+  <h1 class="title">Stop Watch</h1>
+  <div class="stopwatch">
+    <div id="display">00:00:00</div>
+    <div class="buttons">
+      <button id="startStop" class="btn">Start</button>
+      <button id="reset" class="btn">Reset</button>
+    </div>
+  </div>
+</div>
+<script src="script.js">
+let timerInterval = null;
+let elapsedTime = 0; // in milliseconds
+let isRunning = false;
+
+const display = document.getElementById('display');
+const startStopBtn = document.getElementById('startStop');
+const resetBtn = document.getElementById('reset');
+
+function formatTime(ms) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const hh = hours.toString().padStart(2, '0');
+  const mm = minutes.toString().padStart(2, '0');
+  const ss = seconds.toString().padStart(2, '0');
+
+  return `${hh}:${mm}:${ss}`;
+}
+
+function updateDisplay() {
+  display.textContent = formatTime(elapsedTime);
+}
+
+startStopBtn.addEventListener('click', () => {
+  if (!isRunning) {
+    // Start the stopwatch
+    isRunning = true;
+    startStopBtn.textContent = 'Stop';
+    timerInterval = setInterval(() => {
+      elapsedTime += 1000;
+      updateDisplay();
+    }, 1000);
+  } else {
+    // Stop the stopwatch
+    isRunning = false;
+    startStopBtn.textContent = 'Start';
+    clearInterval(timerInterval);
+  }
+});
+
+resetBtn.addEventListener('click', () => {
+  clearInterval(timerInterval);
+  isRunning = false;
+  startStopBtn.textContent = 'Start';
+  elapsedTime = 0;
+  updateDisplay();
+});
+
+// Initialize display
+updateDisplay();</script>
+</body>
+</html>
